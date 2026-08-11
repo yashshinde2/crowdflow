@@ -1,0 +1,48 @@
+# Core Framework
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+pydantic==2.5.0
+pydantic-settings==2.1.0
+
+# Database
+sqlalchemy==2.0.23
+psycopg2-binary==2.9.9
+alembic==1.13.1
+
+# Scientific/Simulation
+numpy==1.26.3
+pandas==2.1.3
+networkx==3.3
+scipy==1.11.4
+
+# Computer Vision & ML
+opencv-python==4.8.1.78
+torch==2.1.2
+transformers==4.35.2
+huggingface-hub==0.20.1
+Pillow==10.1.0
+
+# WebSockets
+websockets==12.0
+python-socketio==5.10.0
+
+# Utilities
+python-dotenv==1.0.0
+python-multipart==0.0.6
+aiofiles==23.2.1
+
+# Testing
+pytest==7.4.3
+pytest-asyncio==0.21.1
+httpx==0.25.2
+
+# Quality
+ruff==0.1.8
+black==23.12.0
+mypy==1.7.1
+
+# Logging
+python-json-logger==2.0.7
+
+# API Documentation
+python-multipart==0.0.6

@@ -1,0 +1,67 @@
+# Docker Compose for CrowdFlow AI full stack
+
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: crowdflow-postgres
+    environment:
+      POSTGRES_DB: crowdflow_db
+      POSTGRES_USER: crowdflow
+      POSTGRES_PASSWORD: crowdflow
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U crowdflow"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Backend (FastAPI)
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: crowdflow-backend
+    environment:
+      DATABASE_URL: postgresql://crowdflow:crowdflow@postgres:5432/crowdflow_db
+      DEBUG: "True"
+      ENV: development
+      LOG_LEVEL: INFO
+      SIMULATION_SEED: 42
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app
+    command: python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  # Frontend (Next.js)
+  frontend:
+    build:
+      context: ./crowd-flow-ai-frontend
+      dockerfile: Dockerfile.dev
+    container_name: crowdflow-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000/api
+    volumes:
+      - ./crowd-flow-ai-frontend:/app
+      - /app/node_modules
+    command: npm run dev
+
+volumes:
+  postgres_data:
+
+networks:
+  default:
+    name: crowdflow-network
