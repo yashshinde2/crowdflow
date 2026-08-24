@@ -2,7 +2,7 @@
 
 Complete crowd simulation, prediction, and optimization system for large events.
 
-## Architecture Overview
+## Architecture Overview -
 
 ```
 ┌─────────────┐
